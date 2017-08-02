@@ -19,7 +19,7 @@ Each entity subscribes to `(entity)/info/get` and `info/get`
 * `(entity)/info/get`     publishing to this enumerates all substates of an entity, publishing `(entity)/info`
 * `info/get`              publishing to this enumerates all entities and causes all of them to publish `(entity)/info`
 
-# Examples
+# Message flow examples
 ## Time handling (mastertime)
 * Mastertime subscribes to `*/time`
 * Time-providers entities subscribe to `(entity)/time/get`, `time/get`, and, if they can change their clock/time: `(entity)/time/set` and `time/set`.
