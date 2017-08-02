@@ -1,7 +1,7 @@
 Pub/Sub messages
 
 # Patterns
-If an entity has a sub-state `(9substate)`, the following subscriptions can be available:
+If an entity has a sub-state `(substate)`, the following subscriptions can be available:
 
 * `(entity)/(substate)/get`
 * `(entity)/(substate)/set`   (if appropriate)
