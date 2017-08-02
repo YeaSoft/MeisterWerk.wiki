@@ -9,10 +9,18 @@ If an entity has a sub-state `(substate)`, the following subscriptions can be av
 If `(substate)` changes, the entity publishes:
 * `(entity)/(substate)`     with all information that concerns this substate.
 
-
-# Entity subscriptions
+# Entity general subscriptions
 * `(entity)/info/get`     publishing to this enumerates all substates of an entity, publishing `(entity)/info`
 * `info/get`              publishing to this enumerates all entities and causes all of them to publish `(entity)/info`
 
+# Examples
+## Time handling (mastertime)
+* Mastertime subscribes to `*/time`
+* Time-providers entities subscribe to `(entity)/time/get`, `time/get`, and, if they can change their clock/time: `(entity)/time/set` and `time/set`.
+
+* Mastertime publishes `time/get`
+* All time-entites publish `(entity)/time`, both on receive of `time/get` and periodically.
+* On each receive of a `(entity)/time`, Master-time selects the time-source with the hightest precision, and periodically uses that information to publish `time/set`.
+* Time-entities that have subscribed to a `time/set`, change their internal clocks accordingly.
 
 
