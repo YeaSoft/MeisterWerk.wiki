@@ -9,6 +9,11 @@ If an entity has a sub-state `(substate)`, the following subscriptions can be av
 If `(substate)` changes, the entity publishes:
 * `(entity)/(substate)`     with all information that concerns this substate.
 
+## Examples
+* `(substate)`: `temperature` - For sensors, this would only implement the `get` subscriptions, but possibly for a heating system, that could also provide `set` subscriptions.
+* `(substate)`: `led` - A led can be a compound substate: on/off state, blink frequency, brightness, r-g-b colors. 
+Possibly, a led could export `(ledname)\state\get`, answering with a state that contains (onoffstate, mode(blinking?), brightness, color), and possibly sub-states like `(ledname)\brightness`. A `(ledname)/state/set` could contain one or several of the sub-states within the message. Also abbreviations (on/off etc.) should be discussed.
+
 # Entity general subscriptions
 Each entity subscribes to `(entity)/info/get` and `info/get`
 * `(entity)/info/get`     publishing to this enumerates all substates of an entity, publishing `(entity)/info`
@@ -23,5 +28,4 @@ Each entity subscribes to `(entity)/info/get` and `info/get`
 * All time-entites publish `(entity)/time`, both on receive of `time/get` and periodically.
 * On each receive of a `(entity)/time`, Master-time selects the time-source with the hightest precision, and periodically uses that information to publish `time/set`.
 * Time-entities that have subscribed to a `time/set`, change their internal clocks accordingly.
-
 
