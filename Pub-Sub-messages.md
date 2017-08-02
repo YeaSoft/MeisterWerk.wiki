@@ -10,6 +10,7 @@ If `(substate)` changes, the entity publishes:
 * `(entity)/(substate)`     with all information that concerns this substate.
 
 # Entity general subscriptions
+Each entity subscribes to `(entity)/info/get` and `info/get`
 * `(entity)/info/get`     publishing to this enumerates all substates of an entity, publishing `(entity)/info`
 * `info/get`              publishing to this enumerates all entities and causes all of them to publish `(entity)/info`
 
