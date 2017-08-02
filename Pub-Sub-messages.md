@@ -15,9 +15,11 @@ If `(substate)` changes, the entity publishes:
 Possibly, a led could export `(ledname)\state\get`, answering with a state that contains (onoffstate, mode(blinking?), brightness, color), and possibly sub-states like `(ledname)\brightness`. A `(ledname)/state/set` could contain one or several of the sub-states within the message. Also abbreviations (on/off etc.) should be discussed.
 
 # Published sub-states
+## Timestamps
 Each published substate should contain within it's json message:
 * `"timer": millis();`
 * `"time": util::msgtime::ISOnowMillis();`   (only, if a valid system-time is available)
+
 Both `time` and `timer` reference the moment, the current state was assumed. (e.g. the moment a switch was pressed, or the moment, the sensor data was actually measured.)
 
 # Entity general subscriptions
